@@ -1,17 +1,17 @@
-# Catatan sesi
+# Session log
 
-## Status terakhir
+## Latest status
 
-- **Tujuan:** Menyiapkan aturan agar agent mencatat pekerjaan dan bisa melanjutkannya lintas sesi.
-- **Keputusan:** Simpan satu catatan di root repositori. Saat sesi baru, pengguna memilih mulai tugas baru atau melanjutkan catatan ini.
-- **File:** `AGENTS.md` berisi aturan sesi; `files.md` berisi status, riwayat, dan prompt lanjutan.
-- **Verifikasi:** Git tidak mengabaikan `AGENTS.md` dan `files.md`. Alur sesi baru belum diuji.
-- **Pekerjaan tersisa:** Tidak ada tugas yang perlu dilanjutkan dari sesi ini.
+- **Goal:** Write the session rules and log in English while keeping chat in Bahasa Indonesia.
+- **Decision:** Store one log in the repository root. At the start of a new session, the user chooses whether to start a new task or resume from the log.
+- **Files:** Translated `AGENTS.md` and `files.md` and recorded the language preference in `AGENTS.md`.
+- **Verification:** Git does not ignore either file. The new-session workflow has not been tested.
+- **Remaining work:** None.
 
-## Riwayat sesi
+## Session history
 
-Belum ada sesi sebelumnya yang dicatat.
+- Set up the session workflow in `AGENTS.md` and created the initial handoff in `files.md` (`213eeaeb18`).
 
-## Prompt sesi berikutnya
+## Next session prompt
 
-> Baca `AGENTS.md` dan status terakhir di `files.md`. Tidak ada pekerjaan tertunda. Jika pengguna memilih lanjut, sampaikan status ini dan minta tujuan berikutnya. Jika pengguna memilih mulai baru, kerjakan tujuan baru tanpa menghapus riwayat. Perbarui `files.md` setelah pekerjaan penting dan sebelum menutup sesi.
+> Read `AGENTS.md` and the latest status in `files.md`. Chat in Bahasa Indonesia and keep both files in English. If the user chooses to resume, report that no work is pending and ask for the next goal. If the user chooses a new task, record the new goal and preserve the session history. Update `files.md` after meaningful work and before ending the session.

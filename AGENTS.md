@@ -1,17 +1,18 @@
-# Alur sesi AI
+# AI session workflow
 
-Gunakan `files.md` di root repositori sebagai catatan kerja dan handoff antar sesi.
+Use `files.md` in the repository root as the work log and handoff between sessions.
+Write `AGENTS.md` and `files.md` in English. Chat with the user in Bahasa Indonesia.
 
-## Saat mulai sesi baru
+## Starting a new session
 
-- Jika `files.md` belum ada, buat file tersebut dan catat tujuan sesi sebagai pekerjaan baru.
-- Jika `files.md` sudah ada, baca sebelum mulai bekerja. Jika pengguna belum memilih, tanyakan: **“Mau mulai tugas baru atau lanjut dari `files.md`?”** Tunggu jawabannya sebelum menjalankan pekerjaan.
-- Jika pengguna memilih lanjut, ikuti bagian **Prompt sesi berikutnya** dan periksa status terakhir. Permintaan terbaru pengguna tetap berlaku jika berbeda dari catatan.
-- Jika pengguna memilih mulai baru, gunakan tujuan baru. Simpan ringkasan pekerjaan sebelumnya di **Riwayat sesi**; jangan lanjutkan pekerjaan lama tanpa permintaan.
+- If `files.md` does not exist, create it and record the new session goal.
+- If `files.md` exists, read it before starting work. If the user has not chosen, ask in Bahasa Indonesia whether they want to start a new task or resume from `files.md`. Wait for their answer before starting work.
+- If the user chooses to resume, review the latest status and follow the **Next session prompt**. The user's latest instructions take precedence over the log.
+- If the user chooses a new task, record the new goal and preserve the previous summary under **Session history**. Do not resume old work unless asked.
 
-## Selama dan sebelum menutup sesi
+## During and before ending a session
 
-- Perbarui `files.md` setelah pekerjaan penting dan sebelum mengakhiri sesi, termasuk sesi yang hanya berisi diskusi atau investigasi.
-- Catat tujuan, keputusan, file yang berubah, hasil verifikasi yang benar-benar dijalankan, serta pekerjaan tersisa atau kendala.
-- Tulis ulang **Prompt sesi berikutnya** agar agent lain bisa langsung lanjut: sebutkan titik mulai, langkah pertama, dan batasan yang perlu dipertahankan. Jika tidak ada pekerjaan tersisa, nyatakan itu dan minta tujuan baru.
-- `files.md` boleh masuk Git. Jangan masukkan kredensial, token, atau data pribadi.
+- Update `files.md` after meaningful work and before ending the session, including sessions limited to discussion or investigation.
+- Record the goal, decisions, changed files, checks actually run and their results, and any remaining work or blockers.
+- Update the **Next session prompt** with the starting point, first action, and constraints. If nothing remains, say so and ask for a new goal.
+- `files.md` can be committed to Git. Do not record credentials, tokens, or personal data.
