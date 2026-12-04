@@ -4,7 +4,7 @@
 
 - **Goal:** Adopt spec-driven development, guided Next.js practice, and technical English practice for Finora.
 - **Decisions:** Use a reviewed requirements, design, and task sequence for substantial work. Let the user implement by default and delegate specific tasks when wanted. Keep chat in Bahasa Indonesia and practice concise technical English through real project artifacts.
-- **OMP Plan Mode:** Use it for requirements, design, and task planning when the work benefits from a review before code changes. Use normal mode for approved execution. Return to planning only when the requirements or design need to change.
+- **OMP Plan Mode:** `/plan` is optional in SDD. Use it mainly during Design and task planning, after the requirements are clear, when a technical decision needs review. Draft and review without editing the repository. Exit Plan Mode to write the agreed spec files in normal mode with an explicit instruction not to code yet. Implementation is a separate step led by the user unless they delegate a specific task.
 - **Files:** `AGENTS.md` defines the three workflows. `files.md` records the decision and next step. No feature specs or application code changed.
 - **Verification:** `grep -q '^## Spec-driven development$' AGENTS.md && grep -q '^## Guided Next.js learning$' AGENTS.md && grep -q '^## English practice$' AGENTS.md && grep -Fq 'include at least one user story' AGENTS.md && grep -Fq 'acceptance criteria in EARS format' AGENTS.md` passed. No real module or separate session has been tested.
 - **Remaining work and blockers:** No module has been selected. The next step is to choose one module for guided practice.
