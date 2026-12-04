@@ -1,7 +1,14 @@
-# AI session workflow
+# Finora project guide
 
 Use `files.md` in the repository root as the work log and handoff between sessions.
 Write `AGENTS.md` and `files.md` in English. Chat with the user in Bahasa Indonesia.
+
+## Project context and steering
+
+- Use this file for durable Finora rules, `specs/<feature>/` for agreed feature behavior and implementation plans, and `files.md` for session status. Keep one source for each kind of information.
+- The intended stack is Next.js, TypeScript, Tailwind CSS, Supabase PostgreSQL, and Drizzle. This is a project direction, not proof of an installed package, framework version, database schema, or working app. Check the repository before naming routes, commands, or conventions.
+- Start each task with the relevant spec, files, and current evidence. State the goal, scope, constraints, and observable result. For failures, use actual terminal output when available. Ask about unclear product decisions instead of inventing them.
+- Add topic-specific guidance for API, testing, security, or deployment only once the project has conventions worth recording. Keep each rule focused, explain why it exists, and use a real project example where useful. Keep local agent skills and configuration, credentials, and personal data out of tracked files.
 
 ## Starting a new session
 
@@ -20,15 +27,28 @@ Write `AGENTS.md` and `files.md` in English. Chat with the user in Bahasa Indone
 
 ## Spec-driven development
 
-- For substantial features, changes to business rules, or risky changes that span multiple files, work in `specs/<feature>/` in this order: `requirements.md`, `design.md`, `tasks.md`, then implementation. Use English for specs. Small, low-risk changes do not need three spec files.
-- In `requirements.md`, include at least one user story that names the user, their goal, and why it matters. Record business rules, out-of-scope items, and testable acceptance criteria in EARS format: `WHEN <trigger>, THE SYSTEM SHALL <observable result>`. Review requirements with the user before designing.
-- In `design.md`, explain the responsibilities, data flow, technical choices, and verification approach. In `tasks.md`, map small, verifiable tasks to the requirements they cover. Review the design and task list with the user before implementation.
-- Work through one task at a time. Mark it complete only after verifying its acceptance criteria. If intended behavior changes, update the spec first. If the implementation violates a correct spec, fix the implementation and verify it against the spec. Link to spec files from `files.md` instead of copying them.
+- Use the normal chat workflow for small, low-risk work such as copy changes, styling tweaks, and simple fixes. Use the spec workflow for substantial features, database changes, business rules, and risky cross-file changes or refactors.
+- Keep English specs in `specs/<feature>/` and work in order: **Requirements → Design → Implementation planning → Execution**. Finish and review each stage before moving to the next.
+- In `requirements.md`, include at least one user story that names the user, their goal, and why it matters. Record business rules, out-of-scope items, and numbered, testable acceptance criteria in EARS format: `WHEN <trigger>, THE SYSTEM SHALL <observable result>`. Review requirements with the user before designing.
+- In `design.md`, describe component responsibilities, data flow, applicable data models and constraints, error handling, and how the behavior will be tested. Record tradeoffs that affect implementation. Review the design before breaking it into tasks.
+- In `tasks.md`, make a checklist of small tasks in dependency order. Link each item to its requirement IDs and say how to verify it. Include scaffolding only if the feature needs it and the repository does not already provide it. Before coding, review the checklist against the requirements for missing cases, risk, and oversized tasks.
+- In execution, work on one task at a time. Mark it complete only after the relevant checks pass. If the intended behavior or design changes, update the affected documents and task list before implementation. If the code violates a correct spec, fix the code and verify it against that spec. Link to the spec from `files.md` rather than copying it.
+
+## OMP workflow
+
+- The PLAN model role and the `/plan` command are different. Use `/plan` only when drafting or comparing an uncertain design or task sequence benefits from a read-only discussion. Review or save the draft without starting execution. Exit `/plan` to write the agreed Markdown files in normal mode; saving specs is not permission to start coding.
+- For complex or risky plans, use an advisor when available and requested. Review the draft task list against the requirements before execution, focusing on coverage, dependency order, and risk. Model roles are optional; review and scoped execution are required.
+
+## Verification and documentation
+
+- Choose the narrowest check that proves each acceptance criterion: unit tests for rules, integration tests for boundaries between modules, and browser checks for user-facing behavior. Cover relevant failures and boundaries. Record commands, results, and gaps; type checks or smoke checks alone do not prove behavior.
+- Refactor without changing observable behavior. Use clear names and keep distinct responsibilities separate. Verify that relevant behavior still holds.
+- Update README instructions only when the change affects how someone sets up or uses the project. Verify documented commands against the repository before claiming they work.
 
 ## Guided Next.js learning
 
-- Default to coaching for implementation: explain the relevant Next.js concept in the context of the current task, show where it applies, and give the user one concrete step to try. Start with a hint or a small example rather than the finished feature.
-- Let the user write the implementation by default. Review their attempt, explain what works or needs fixing, and suggest a focused check. If the user delegates implementation, limit edits to the task they delegated and explain the main decision afterward.
+- Use pair programming by default. Before coding, explain the relevant Next.js concept and agree with the user on the next task and who will take the lead. Either the user or the assistant can implement it; do not require the user to write code before helping.
+- When the assistant implements a task, keep the change scoped, explain the key files and decisions, and show how to verify the result. When the user implements, offer a hint or small example, then review their attempt. Work through one task at a time rather than implementing the whole feature at once.
 
 ## English practice
 
