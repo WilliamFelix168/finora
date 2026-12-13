@@ -9,7 +9,7 @@ Next.js (App Router) renders pages on the server and changes data through Server
 
 ## Tech stack and UI
 
-Confirmed by the user 2026-12-13: Next.js, TypeScript, Tailwind CSS, Supabase PostgreSQL, **Drizzle**. UI components: **shadcn/ui** (components copied into the repo, styled with Tailwind, built on accessible primitives; it also supplies the Sonner toast, dialog, and select used here). Prefer its Base UI variant if the installed shadcn CLI offers it; otherwise its default primitives. Add `clsx` only if shadcn's helper does not already cover it.
+Confirmed by the user 2026-12-13: Next.js, TypeScript, Tailwind CSS, Supabase PostgreSQL, **Drizzle**. UI components: **shadcn/ui** (components copied into the repo, styled with Tailwind, built on accessible primitives; it also supplies the Sonner toast, dialog, and select used here). Uses the Radix variant (style `radix-nova`; the user switched from Base UI on 2026-12-13). Add `clsx` only if shadcn's helper does not already cover it.
 
 **No TanStack Query.** Pages read on the server and Server Actions write, then revalidate, so there is no client-side cache to manage. "Muat lagi" (R-LST-3) loads the next page through a Server Action or a URL cursor. Add TanStack Query later only if a screen needs client-side polling or optimistic updates that the server flow cannot provide.
 
@@ -95,7 +95,7 @@ opening_balance
 
 **Month and "today" (R-LST-1, R-FST-1):** `dates.ts` uses `Intl.DateTimeFormat` with `timeZone: 'Asia/Jakarta'` to get today's date string and a month's first and last date. The server clock is never read directly, so a UTC host gives the right date between 00:00 and 07:00 WIB.
 
-**Amount input (R-ENT-4):** `parseRupiah` accepts digits with optional `.` thousands separators and an optional `rb` suffix, and returns a whole number or an error. It has no dependencies.
+**Amount input (R-ENT-4):** `parseRupiah` accepts digits with optional `.` thousands separators and an optional `rb` suffix, an optional `Rp` prefix and an optional leading `-`, and returns a whole number (negative allowed) or an error code (`empty`, `invalid`, `decimal`, `zero`, `too_large`). A comma or a `.` that is not a thousands group (`50,5`, `1.5rb`, `50.5`) is an error, never a guess. The per-type sign rule (only expense may be negative, R-ENT-5, R-ENT-6) is enforced by the entry service (T5.1), not here. It has no dependencies.
 
 ## Data flow
 
