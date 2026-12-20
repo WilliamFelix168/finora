@@ -22,8 +22,8 @@ Local toolchain checked 2026-12-13: Node v26.2.0, npm 11.13.0, git 2.54.0. **Mis
 ## Phase 1: shared foundations
 
 - [x] **T1.1 Money helpers** `parseRupiah` and `formatRupiah` in `src/lib/money.ts`. Covers R-ENT-3, R-ENT-4. Verify: unit tests for `50.000`, `50000`, `50rb`, `0`, negative, decimals, over the maximum, empty input.
-- [ ] **T1.2 Date helpers** in `src/lib/dates.ts`: today and month range in `Asia/Jakarta`. Covers R-LST-1, R-FST-1, R-ENT-7. Verify: unit tests with a fixed UTC instant at 00:30 WIB and 23:30 WIB, and the last day of a month.
-- [ ] **T1.3 Validation schemas** with Zod for account, asset, category, and each entry type. Covers R-ACC-1, R-AST-1, R-CAT-2, R-ENT-1 to R-ENT-3, R-ENT-9, R-ENT-15, R-ENT-16. Verify: unit tests for each schema's valid and invalid cases.
+- [x] **T1.2 Date helpers** in `src/lib/dates.ts`: today and month range in `Asia/Jakarta`. Covers R-LST-1, R-FST-1, R-ENT-7. Verify: unit tests with a fixed UTC instant at 00:30 WIB and 23:30 WIB, and the last day of a month.
+- [x] **T1.3 Validation schemas** with Zod for account, asset, category, and each entry type. Covers R-ACC-1, R-AST-1, R-CAT-2, R-ENT-1 to R-ENT-3, R-ENT-9, R-ENT-15, R-ENT-16. Verify: unit tests for each schema's valid and invalid cases.
 
 ## Phase 2: database
 

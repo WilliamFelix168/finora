@@ -93,7 +93,7 @@ opening_balance
 
 **Why not store balances:** a stored balance can drift after an edit or delete (R-ENT-12). At personal scale a live sum over indexed rows is fast and always right.
 
-**Month and "today" (R-LST-1, R-FST-1):** `dates.ts` uses `Intl.DateTimeFormat` with `timeZone: 'Asia/Jakarta'` to get today's date string and a month's first and last date. The server clock is never read directly, so a UTC host gives the right date between 00:00 and 07:00 WIB.
+**Month and "today" (R-LST-1, R-FST-1):** `dates.ts` uses `Intl.DateTimeFormat` with `timeZone: 'Asia/Jakarta'` to get today's date string and a month's first date and exclusive end (the 1st of the next month), so queries use `date >= start AND date < end`, never `between`. The server clock is never read directly, so a UTC host gives the right date between 00:00 and 07:00 WIB.
 
 **Amount input (R-ENT-4):** `parseRupiah` accepts digits with optional `.` thousands separators and an optional `rb` suffix, an optional `Rp` prefix and an optional leading `-`, and returns a whole number (negative allowed) or an error code (`empty`, `invalid`, `decimal`, `zero`, `too_large`). A comma or a `.` that is not a thousands group (`50,5`, `1.5rb`, `50.5`) is an error, never a guess. The per-type sign rule (only expense may be negative, R-ENT-5, R-ENT-6) is enforced by the entry service (T5.1), not here. It has no dependencies.
 
