@@ -27,9 +27,9 @@ Local toolchain checked 2026-12-13: Node v26.2.0, npm 11.13.0, git 2.54.0. **Mis
 
 ## Phase 2: database
 
-- [ ] **T2.1 Schema and constraints:** tables `accounts`, `assets`, `categories`, `entries` with checks, unique indexes, composite foreign keys, and indexes from the design. Covers R-ACC-2, R-AST-1, R-CAT-2, R-ENT-1 to R-ENT-3, R-ENT-8, R-ENT-9, R-ENT-15, R-ENT-16, R-FST-3. Verify: integration tests that each invalid row shape is rejected by the database.
-- [ ] **T2.2 RLS and `withUser`:** policies on every table and `src/server/with-user.ts`. Covers R-AUTH-7. Verify: two-user integration test; user B cannot read, update, delete, or reference user A's rows.
-- [ ] **T2.3 Seeding trigger** on `auth.users` insert creating the ten default categories. Covers R-AUTH-1, R-CAT-1. Verify: integration test creates a user and finds exactly those categories.
+- [x] **T2.1 Schema and constraints:** tables `accounts`, `assets`, `categories`, `entries` with checks, unique indexes, composite foreign keys, and indexes from the design. Covers R-ACC-2, R-AST-1, R-CAT-2, R-ENT-1 to R-ENT-3, R-ENT-8, R-ENT-9, R-ENT-15, R-ENT-16, R-FST-3. Verify: integration tests that each invalid row shape is rejected by the database.
+- [x] **T2.2 RLS and `withUser`:** policies on every table and `src/server/with-user.ts`. Covers R-AUTH-7. Verify: two-user integration test; user B cannot read, update, delete, or reference user A's rows.
+- [x] **T2.3 Seeding trigger** on `auth.users` insert creating the ten default categories. Covers R-AUTH-1, R-CAT-1. Verify: integration test creates a user and finds exactly those categories.
 
 ## Phase 3: sign-in
 

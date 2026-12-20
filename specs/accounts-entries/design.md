@@ -59,7 +59,8 @@ All tables have `user_id uuid not null` referencing `auth.users`. All foreign ke
 | contribution | required | null | required | null | > 0 |
 | withdrawal | required | null | required | null | > 0 |
 
-  - Also: `abs(amount) <= 999999999999` (R-ENT-3), `char_length(note) <= 200` (R-ENT-9), unique `(user_id, client_request_id)`.
+  - Also: `type in ('income', 'expense', 'transfer', 'contribution', 'withdrawal')`, `abs(amount) <= 999999999999` (R-ENT-3), `char_length(note) <= 200` (R-ENT-9), unique `(user_id, client_request_id)`. Unique `(user_id, client_request_id)` covers only the idempotency half of R-FST-3; the disabled save button is UI.
+  - Every `name` column also has `char_length(name) between 1 and 50` (matches the Zod rule), and `type`/`kind` columns have an `in (...)` CHECK so the shape CHECK cannot be bypassed by an unknown value.
   - Indexes: `(user_id, date desc, id desc)` for the list; `(user_id, account_id)`, `(user_id, to_account_id)`, `(user_id, asset_id)`, `(user_id, category_id)`.
 
 Amounts use `bigint` with Drizzle's `number` mode. The maximum Rp999.999.999.999 is far below the safe integer limit, so no `BigInt` handling is needed.
