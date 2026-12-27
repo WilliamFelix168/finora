@@ -49,6 +49,7 @@ Code is English: file, folder, route, variable, function, table, and column name
 
 ## Guided Next.js learning
 
+- The user wants no cognitive debt in this project, in any area: code, database, configuration, security, tooling, specs, and tests. Before a task is marked done, the user can explain in their own words what changed, why, and how it fails. When the assistant does the work, explain it in small steps and check understanding with one question. Record unexplained items as open under **Learning log** in `files.md`, and close them before building on them.
 - Use pair programming by default. Before coding, explain the relevant Next.js concept and agree with the user on the next task and who will take the lead. Either the user or the assistant can implement it; do not require the user to write code before helping.
 - Teach in a loop inspired by LearnHarness, inside the normal task flow:
   1. **Measure:** before a new concept, ask one or two short questions to find what the user already understands. Ask the user to think out loud and state confidence.

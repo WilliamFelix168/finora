@@ -68,12 +68,12 @@
   --accent: oklch(0.93 0.045 185);
   --accent-foreground: oklch(0.3 0.06 190);
   --destructive: oklch(0.577 0.245 27.325);
-  --income: oklch(0.55 0.15 150);
+  --income: oklch(0.53 0.15 150);
   --expense: oklch(0.57 0.21 25);
   --asset: oklch(0.55 0.17 255);
   --warning: oklch(0.78 0.15 80);
   --border: oklch(0.91 0.02 185);
-  --input: oklch(0.91 0.02 185);
+  --input: oklch(0.64 0.02 185);
   --ring: oklch(0.65 0.1 185);
   --chart-1: oklch(0.65 0.12 185);
   --chart-2: oklch(0.6 0.17 255);
@@ -112,7 +112,7 @@
   --asset: oklch(0.74 0.14 255);
   --warning: oklch(0.85 0.15 85);
   --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --input: oklch(0.53 0.02 200);
   --ring: oklch(0.65 0.1 185);
   --chart-1: oklch(0.75 0.12 185);
   --chart-2: oklch(0.72 0.15 255);

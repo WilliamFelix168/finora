@@ -121,6 +121,16 @@ Tradeoff: one wrapper and a role switch per request, in exchange for isolation t
 
 Supabase Auth owns users and passwords. A database trigger on `auth.users` insert creates the ten seeded categories, so seeding cannot be skipped if the app crashes after sign-up. The trigger lives in a custom Drizzle migration.
 
+Email confirmation is on, so sign-up returns no session (R-AUTH-1). The page `/auth/confirm` shows a button, so email scanners that open the link cannot use up the token; its Server Action verifies the token and creates the session (R-AUTH-8), or shows an error without one (R-AUTH-9). `src/proxy.ts` refreshes the session cookie and redirects signed-out visitors (R-AUTH-6). The home page shows the signed-in email. The default confirmation email links to Supabase's `/auth/v1/verify`, so a custom `confirmation` template links to `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email`, and the action calls `verifyOtp({ type, token_hash })`. Local browser tests use `http://127.0.0.1:3000`, the same host as `site_url`, because cookies are not shared with `localhost`.
+
+## Data API disabled (decided 2026-12-25)
+
+Business rules (future date, opening date, archived records) live in the services. RLS only limits a user to their own rows, so the Supabase Data API (`/rest/v1`) would let a signed-in user skip those rules. The Data API is disabled, locally and in the cloud project. Auth (`/auth/v1`) stays on, and the `authenticated` grants and RLS stay because `withUser` needs them. Alternative rejected: copying every rule into database constraints or triggers.
+
+## Logout on other devices (decided 2026-12-27)
+
+Logout revokes the sessions of all devices. The guard in `src/proxy.ts` uses `getUser()`, which asks Auth, so other devices are signed out on their next request. Cost: one Auth request per page. Rejected: `getClaims()` (local signature check), which keeps a revoked session alive until the access token expires (up to 1 hour).
+
 ## Error handling
 
 - Services return `{ ok: true, value } | { ok: false, code, field? }`. Unexpected exceptions are not caught in services.

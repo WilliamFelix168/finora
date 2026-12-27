@@ -6,8 +6,16 @@ import {
   entrySchema,
 } from "./validation";
 
-const base = { date: "2020-01-15", amount: "50rb", accountId: "a1" };
-const expense = { type: "expense", ...base, categoryId: "c1" };
+const base = {
+  date: "2020-01-15",
+  amount: "50rb",
+  accountId: "00000000-0000-4000-8000-0000000000a1",
+};
+const expense = {
+  type: "expense",
+  ...base,
+  categoryId: "00000000-0000-4000-8000-0000000000c1",
+};
 
 function firstError(result: {
   success: boolean;
@@ -33,8 +41,18 @@ describe("entrySchema", () => {
   ] as const)("rejects negative %s", (type) => {
     const input =
       type === "income"
-        ? { type, ...base, amount: "-1000", categoryId: "c1" }
-        : { type, ...base, amount: "-1000", assetId: "s1" };
+        ? {
+            type,
+            ...base,
+            amount: "-1000",
+            categoryId: "00000000-0000-4000-8000-0000000000c1",
+          }
+        : {
+            type,
+            ...base,
+            amount: "-1000",
+            assetId: "00000000-0000-4000-8000-0000000000f1",
+          };
     expect(entrySchema.safeParse(input).success).toBe(false);
   });
 
@@ -44,8 +62,8 @@ describe("entrySchema", () => {
         type: "transfer",
         date: base.date,
         amount: "-1000",
-        fromAccountId: "a1",
-        toAccountId: "a2",
+        fromAccountId: "00000000-0000-4000-8000-0000000000a1",
+        toAccountId: "00000000-0000-4000-8000-0000000000a2",
       }).success,
     ).toBe(false);
     expect(
@@ -53,7 +71,7 @@ describe("entrySchema", () => {
         type: "withdrawal",
         ...base,
         amount: "-1000",
-        assetId: "s1",
+        assetId: "00000000-0000-4000-8000-0000000000f1",
       }).success,
     ).toBe(false);
   });
@@ -104,13 +122,18 @@ describe("entrySchema", () => {
     );
   });
 
+  it("rejects an id that is not a UUID", () => {
+    const r = entrySchema.safeParse({ ...expense, accountId: "abc" });
+    expect(r.error?.issues.map((i) => i.path)).toEqual([["accountId"]]);
+  });
+
   it("rejects transfer to the same account (R-ENT-8)", () => {
     const r = entrySchema.safeParse({
       type: "transfer",
       date: base.date,
       amount: "1000",
-      fromAccountId: "a1",
-      toAccountId: "a1",
+      fromAccountId: "00000000-0000-4000-8000-0000000000a1",
+      toAccountId: "00000000-0000-4000-8000-0000000000a1",
     });
     expect(r.success).toBe(false);
     expect(firstError(r)).toBe("Akun asal dan tujuan tidak boleh sama.");
@@ -118,12 +141,18 @@ describe("entrySchema", () => {
 
   it("accepts contribution and withdrawal with asset", () => {
     expect(
-      entrySchema.safeParse({ type: "contribution", ...base, assetId: "s1" })
-        .success,
+      entrySchema.safeParse({
+        type: "contribution",
+        ...base,
+        assetId: "00000000-0000-4000-8000-0000000000f1",
+      }).success,
     ).toBe(true);
     expect(
-      entrySchema.safeParse({ type: "withdrawal", ...base, assetId: "s1" })
-        .success,
+      entrySchema.safeParse({
+        type: "withdrawal",
+        ...base,
+        assetId: "00000000-0000-4000-8000-0000000000f1",
+      }).success,
     ).toBe(true);
   });
 });

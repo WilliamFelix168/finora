@@ -17,7 +17,7 @@ Local toolchain checked 2026-12-13: Node v26.2.0, npm 11.13.0, git 2.54.0. **Mis
 - [x] **T0.6 Add Playwright** with one smoke test that opens the start page at 360 px width. Verify: `npx playwright test` passes.
 - [x] **T0.7 Local Supabase:** `npx supabase init`, then `npx supabase start`. Put local URLs and keys in `.env.local`; add `.env.example` with names only; confirm `.env*.local` is in `.gitignore`. Verify: Supabase Studio opens locally; no secret is tracked by git. Security: the local stack binds to 0.0.0.0 with default keys and no Studio login, so run `npx supabase stop` when not testing, avoid public Wi-Fi while it runs, and keep only fake data locally.
 - [x] **T0.8 Drizzle setup:** install Drizzle, the `postgres` driver, and Drizzle Kit; create `src/db/client.ts` with `prepare: false`; add `db:generate` and `db:migrate` scripts. Verify: an empty migration runs against the local stack.
-- [ ] **T0.9 Cloud project (can wait until first deploy):** create the Supabase project in `ap-southeast-1` and the Vercel project with functions in `sin1`; use the transaction pooler URL (port 6543) on Vercel. Verify: a deployed start page loads. (Design: Deployment)
+- [ ] **T0.9 Cloud project (can wait until first deploy):** create the Supabase project in `ap-southeast-1` and the Vercel project with functions in `sin1`; use the transaction pooler URL (port 6543) on Vercel; set the same confirmation email template and auth settings as T3.1 in the cloud project; disable the Data API there. Verify: a deployed start page loads. (Design: Deployment)
 
 ## Phase 1: shared foundations
 
@@ -33,7 +33,7 @@ Local toolchain checked 2026-12-13: Node v26.2.0, npm 11.13.0, git 2.54.0. **Mis
 
 ## Phase 3: sign-in
 
-- [ ] **T3.1 Sign-up, login, logout** pages with email confirmation on and password minimum 8. Covers R-AUTH-1, R-AUTH-2, R-AUTH-3, R-AUTH-5. Verify: Playwright flow on the local stack (local Supabase captures confirmation emails); wrong password shows the generic message.
+- [x] **T3.1 Sign-up, login, logout** pages with email confirmation on and password minimum 8, plus the `/auth/confirm` page and a `confirmation` email template in `supabase/config.jsonc` that links to it. Covers R-AUTH-1, R-AUTH-2, R-AUTH-3, R-AUTH-5, R-AUTH-8, R-AUTH-9, R-AUTH-10. Verify: Playwright flow on `http://127.0.0.1:3000` against the local stack (local Supabase captures confirmation emails); wrong password shows the generic message; an invalid link shows an error and no session.
 - [ ] **T3.2 Password reset.** Covers R-AUTH-4. Verify: Playwright; same confirmation for known and unknown email.
 - [ ] **T3.3 Session guard** redirecting signed-out visitors. Covers R-AUTH-6. Verify: Playwright opens a signed-in page while signed out and lands on login.
 
