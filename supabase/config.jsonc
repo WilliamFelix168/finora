@@ -284,11 +284,15 @@
       // },
 
       "template": {
+        "recovery": {
+          "subject": "Atur ulang password Jadi Aset",
+          "content_path": "./supabase/templates/recovery.html"
+        },
         "confirmation": {
           "subject": "Konfirmasi email Jadi Aset",
           "content_path": "./supabase/templates/confirmation.html"
         }
-      },
+      }
 
       // Uncomment to customize email template
       // "template": {

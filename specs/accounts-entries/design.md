@@ -158,6 +158,6 @@ Real Postgres is required because correctness lives in constraints, RLS, and SQL
 
 1. **Isolation approach:** RLS plus the `withUser` wrapper (above), not application-level filtering alone. Recommended.
 2. **Email confirmation on sign-up:** Supabase defaults to requiring it. For a personal MVP it can be turned off, but confirmation prevents typo emails and fake sign-ups. Recommended: on, if the free-tier email limit is enough for you.
-3. **Password minimum length:** recommended 8 characters. Session length: Supabase default.
+3. **Password length:** 8 to 72 characters. Supabase rejects anything longer than 72. Session length: Supabase default.
 4. **New dependency:** a validation library such as Zod for the shared schemas. Alternative: hand-written validators, which duplicate rules between client and server.
 5. **Idempotency key (`client_request_id`):** small extra column beyond the requirements. Recommended; drop it if you prefer fewer moving parts.

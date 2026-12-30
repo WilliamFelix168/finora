@@ -4,6 +4,7 @@ import {
   assetSchema,
   categorySchema,
   entrySchema,
+  signUpSchema,
 } from "./validation";
 
 const base = {
@@ -208,5 +209,16 @@ describe("assetSchema and categorySchema", () => {
     expect(categorySchema.safeParse({ name: "", kind: "income" }).success).toBe(
       false,
     );
+  });
+});
+
+describe("signUpSchema", () => {
+  it("accepts passwords of 8 to 72 characters only", () => {
+    const accepts = (length: number) =>
+      signUpSchema.safeParse({
+        email: "a@mail.test",
+        password: "x".repeat(length),
+      }).success;
+    expect([7, 8, 72, 73].map(accepts)).toEqual([false, true, true, false]);
   });
 });

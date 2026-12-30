@@ -12,11 +12,17 @@ export async function signUp(page: Page, email: string) {
   );
 }
 
-export async function confirmationLink(page: Page, email: string) {
+export async function confirmationLink(
+  page: Page,
+  email: string,
+  subject = "Konfirmasi",
+) {
   let id: string | undefined;
   await expect
     .poll(async () => {
-      const res = await page.request.get(`${MAILBOX}/search?query=to:${email}`);
+      const res = await page.request.get(`${MAILBOX}/search`, {
+        params: { query: `to:${email} subject:${subject}` },
+      });
       id = (await res.json()).messages[0]?.ID;
       return id;
     })

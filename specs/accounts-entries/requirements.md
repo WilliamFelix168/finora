@@ -38,7 +38,7 @@ Asset valuations, opening asset values, and the portfolio total belong to a late
 
 ### Sign-in and data isolation (US-1)
 
-- **R-AUTH-1.** WHEN a visitor submits a valid email and a password that meets the minimum length, THE SYSTEM SHALL create the user, create the seeded categories for that user, and ask the user to check their email.
+- **R-AUTH-1.** WHEN a visitor submits a valid email and a password of 8 to 72 characters, THE SYSTEM SHALL create the user, create the seeded categories for that user, and ask the user to check their email.
 - **R-AUTH-8.** WHEN a user opens a valid confirmation link and chooses "Konfirmasi", THE SYSTEM SHALL sign the user in. Opening the link alone SHALL NOT use it up.
 - **R-AUTH-9.** WHEN a user confirms with an expired, used, or invalid link, THE SYSTEM SHALL show an error and create no session.
 - **R-AUTH-10.** WHEN a visitor submits sign-up with an email that is already registered, THE SYSTEM SHALL show the same message as for a new email.
@@ -46,6 +46,7 @@ Asset valuations, opening asset values, and the portfolio total belong to a late
 - **R-AUTH-3.** WHEN a user submits wrong credentials, THE SYSTEM SHALL show one generic error that does not reveal whether the email exists.
 - **R-AUTH-4.** WHEN a user requests a password reset for an email, THE SYSTEM SHALL send reset instructions if the account exists and show the same confirmation either way.
 - **R-AUTH-5.** WHEN a user chooses logout, THE SYSTEM SHALL end the session.
+- **R-AUTH-11.** WHEN a user submits a new password of 8 to 72 characters through a valid reset link, THE SYSTEM SHALL change the password, sign the user in, and sign out all other devices. IF the link is expired, used, or invalid, THE SYSTEM SHALL show an error and change nothing.
 - **R-AUTH-6.** WHEN a signed-out visitor opens a signed-in page, THE SYSTEM SHALL redirect to the login page.
 - **R-AUTH-7.** WHEN user A reads or changes a record owned by user B through any page, API, or direct request, THE SYSTEM SHALL refuse and not reveal whether the record exists.
 

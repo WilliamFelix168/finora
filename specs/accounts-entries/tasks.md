@@ -34,7 +34,7 @@ Local toolchain checked 2026-12-13: Node v26.2.0, npm 11.13.0, git 2.54.0. **Mis
 ## Phase 3: sign-in
 
 - [x] **T3.1 Sign-up, login, logout** pages with email confirmation on and password minimum 8, plus the `/auth/confirm` page and a `confirmation` email template in `supabase/config.jsonc` that links to it. Covers R-AUTH-1, R-AUTH-2, R-AUTH-3, R-AUTH-5, R-AUTH-8, R-AUTH-9, R-AUTH-10. Verify: Playwright flow on `http://127.0.0.1:3000` against the local stack (local Supabase captures confirmation emails); wrong password shows the generic message; an invalid link shows an error and no session.
-- [ ] **T3.2 Password reset.** Covers R-AUTH-4. Verify: Playwright; same confirmation for known and unknown email.
+- [ ] **T3.2 Password reset.** Covers R-AUTH-4, R-AUTH-11. A `recovery` email template links to `/auth/reset-password` (set it in the cloud project too). Verify: Playwright; same confirmation for known and unknown email; the new password works and the old one does not.
 - [ ] **T3.3 Session guard** redirecting signed-out visitors. Covers R-AUTH-6. Verify: Playwright opens a signed-in page while signed out and lands on login.
 
 ## Phase 4: accounts, assets, categories

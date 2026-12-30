@@ -59,7 +59,7 @@ const name = z
 
 const note = z.string().max(200, "Catatan maksimal 200 karakter.").optional();
 
-const id = z.uuid("Pilihan wajib diisi.");
+export const id = z.uuid("Pilihan wajib diisi.");
 
 export const accountSchema = z.object({
   name,
@@ -125,6 +125,9 @@ export const entrySchema = z.discriminatedUnion("type", [
 
 export const signUpSchema = z.object({
   email: z.email("Email tidak valid."),
-  // Supabase enforces the same minimum (supabase/config.jsonc).
-  password: z.string().min(8, "Password minimal 8 karakter."),
+  // Supabase enforces both: the minimum is in supabase/config.jsonc, 72 is its fixed maximum.
+  password: z
+    .string()
+    .min(8, "Password minimal 8 karakter.")
+    .max(72, "Password maksimal 72 karakter."),
 });
