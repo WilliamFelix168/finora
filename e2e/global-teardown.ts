@@ -10,7 +10,9 @@ export default async function teardown() {
   const sql = postgres(url);
   try {
     await sql.begin(async (tx) => {
-      await tx`delete from categories where user_id in (select id from auth.users where email like 'e2e-%@mail.test')`;
+      for (const table of ["entries", "accounts", "assets", "categories"]) {
+        await tx`delete from ${tx(table)} where user_id in (select id from auth.users where email like 'e2e-%@mail.test')`;
+      }
       await tx`delete from auth.users where email like 'e2e-%@mail.test'`;
     });
   } finally {
