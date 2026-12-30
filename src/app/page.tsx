@@ -21,6 +21,12 @@ export default function Home() {
       <Suspense fallback={<p>Memuat akun...</p>}>
         <AccountEmail />
       </Suspense>
+      <Link
+        className="inline-flex min-h-11 items-center underline"
+        href="/accounts"
+      >
+        Akun dan saldo
+      </Link>
       <form action={logout}>
         <Button className="h-11 w-full" type="submit">
           Keluar
