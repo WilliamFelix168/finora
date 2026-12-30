@@ -2,7 +2,7 @@
 
 ## Latest status
 
-- **Goal:** Implement the first module, accounts + entries, from `specs/accounts-entries/` (requirements, design, and tasks are written and accepted; design decisions 1–5 confirmed). Progress: T0.1 to T0.8, Phase 1 (T1.1 to T1.3), T2.1 to T2.3 done (T0.9 deferred to first deploy); T3.1 (sign-up, email confirmation, login, logout) done 2026-12-26; next T3.2 (password reset).
+- **Goal:** Implement the first module, accounts + entries, from `specs/accounts-entries/` (requirements, design, and tasks are written and accepted; design decisions 1–5 confirmed). Progress: T0.1 to T0.8, Phase 1 (T1.1 to T1.3), T2.1 to T2.3 done (T0.9 deferred to first deploy); T3.1 (sign-up, email confirmation, login, logout) done 2026-12-26; T3.2 (password reset), T3.3 (route guard) and T4.1 (accounts page) are coded and pushed but not ticked, because their learning checks are open; next code task T4.2 (onboarding).
 - **App name:** **Jadi Aset** (renamed from Finora, 2026-12-13). Checked: no exact-name app found; `jadiaset.id`, `.com`, `.app` not registered per RDAP/DNS (`.id` verified against controls). Not yet done: register domains; check PDKI trademark classes 9, 36, 42. Similar existing apps: Aset (App Store), AsetQ (Play Store). The repo folder is still `finora`.
 - **User direction:** Jadi Aset should cover personal finance tracking, investment tracking, and a question-and-answer bot. Start with an MVP and give it a clear differentiator.
 - **Account requirement:** Each user needs a separate login. Users must be able to view and change only their own records. Categories, editable history, and the traceable monthly summary are decided in the approved brief below.
@@ -50,8 +50,8 @@
 - **T1.1 done (2026-12-13):** `src/lib/money.ts` (`parseRupiah` returns `{ ok, value }` or `{ ok: false, error }` with `empty|invalid|decimal|zero|too_large`; `formatRupiah`; `MAX_RUPIAH`) and `src/lib/money.test.ts`. Decisions (mine, confirm in review): only the `rb` suffix is supported (no `jt`/`k`); any comma is a "decimal" error; dots must be thousand groups (`50.5` and `50.00` are invalid); leading `-` and `Rp` prefix accepted; negative allowed here, the caller restricts it to expense. Check: `npm test` = 14 passed; lint and tsc pass.
 - **T1.2 done (2026-12-17):** `src/lib/dates.ts` (`todayInJakarta`, `currentMonth`, `monthRange` with exclusive `end`, `isFutureDate`; dates are "YYYY-MM-DD" strings) and `dates.test.ts` (00:30 WIB, 23:30 WIB, month end, December wrap). Checks: `npm test` = 20 passed; `tsc --noEmit` and biome pass. Committed in `bcc422d`.
 - **T1.3 done (2026-12-17):** `src/lib/validation.ts` (Zod 4.6.7, already in `package.json`): `accountSchema`, `assetSchema`, `categorySchema`, `entrySchema` (discriminated union on `type`: income, expense, transfer, contribution, withdrawal) and `validation.test.ts`. Amount fields take form text and output whole rupiah via `parseRupiah`; only expense may be negative; transfer rejects same account (R-ENT-8); dates use `z.iso.date` (real calendar days; an earlier regex + `toISOString` version threw RangeError on `2026-13-01`, now tested with `2026-02-30`, `2026-13-01`, `2026-12-32`, `abc`, empty) and must not be future; notes 200, names 50. Decisions (mine, confirm): account schema also has `openingDate`; messages are Indonesian; ids are non-empty strings (not uuid-checked); no `clientRequestId` field yet; uniqueness and "opening date not before first account" are DB/service checks, not here. Checks: `npm test` = 39 passed (after the date-test fix); `tsc --noEmit` and biome pass. Committed in `bcc422d`.
-- **Next decision:** T3.2 password reset (see the Next session prompt). Or a new task, user's choice.
-- **Git state (2026-12-20):** T1.2 and T1.3 committed and pushed to `main`. T2.1 to T2.3 committed on `main` as one commit (see `git log`). `deslop` already run. Query rule: month ranges use `date >= start AND date < end`.
+- **Next decision:** T4.2 onboarding (see the Next session prompt). Or a new task, user's choice.
+- **Git state (2026-12-30):** all code is committed and pushed to `main`: T3.2 in `20a58dc`, T4.1 in `e8bc07e` and the commit after it (`e8bc07e` alone does not hold the page, form or integration tests). Query rule: month ranges use `date >= start AND date < end`.
 - **Verification:** All 63 R-IDs in `requirements.md` appear in `tasks.md`. Phase 0 so far: `npm run lint` and `npm run build` pass after T0.4.
 
 - **T2.1 done (2026-12-20; integration tests `npm run test:int` = 37 passed, needs `npx supabase start` + `npm run db:migrate`; `npm test` skips `*.int.test.ts` via `vitest.config.ts`):** `src/db/schema.ts` written (accounts, assets, categories, entries; CHECKs, composite FKs, lower() unique indexes, name-length checks added after advisor review) and `drizzle/0001_schema.sql` generated. `tsc --noEmit` and `biome check src/db` pass. NOT done: integration tests (Docker daemon not running) so task box stays unchecked. `npm test` currently fails 4/4 suites with `TypeError: Cannot read properties of undefined (reading 'config')` at `describe(...)`; same failure with my changes stashed. Cause: lowercase drive letter in cwd (see T0.5 note). From `D:\Development\Vibe\finora`, `npm test` = 39 passed. Advisor notes: no `vitest.config`, need `*.int.test.ts` split so `npm test` skips DB tests; T2.3 seeding adds 10 categories per user (affects T2.1 test fixtures); `for update` in T5.1 needs UPDATE policy in T2.2; decide `auth.users` FK cascade vs restrict for test teardown.
@@ -79,6 +79,10 @@
 - **Understood (2026-12-26, after explanation):** a confirmation link works once; a second person opening a used link cannot sign in. Route Handler `/auth/confirm` explained.
 - **Understood (2026-12-26):** one generic login error stops outsiders from guessing which emails are registered (user: "so people cannot guess freely"; the assistant had mentioned the same risk for sign-up shortly before). `login/actions.ts` explained.
 - **Understood (2026-12-26, with correction):** logout removes the session, so a borrowed phone cannot open the account. User first said the data is deleted; corrected: data stays in the database. No unhinted retest yet.
+- **Open confusion (2026-12-27):** logout on another device. User said the lost phone still shows the data after logging out on the laptop. Correct: the next request from the phone is redirected to login (`getUser`); only the screen already rendered stays visible. Retest unhinted.
+- **Open confusion (2026-12-27):** reset message "Kalau email itu terdaftar...". User said it is there so people know the email is registered; it is the opposite (it hides that). Same idea as the generic login error, which the user did explain on 2026-12-26. Retest unhinted before ticking T3.2.
+- **Understood (2026-12-27):** someone else requesting a reset for your email changes nothing, because the link goes only to your mailbox (user, own words, unhinted case).
+- **Understood (2026-12-27, after one correction):** a balance is computed from the entries, so deleting a wrong entry corrects it. First answer was "empty"; then the user solved a varied case correctly (200k + 100k counted twice: 400k before, 300k after the delete).
 - **Next concepts:** `layout.tsx` (shared frame around pages); `page.tsx` vs folder name; Server Components vs client components.
 
 ## Session history
@@ -93,12 +97,17 @@
 
 ## Next session prompt
 
-> Updated 2026-12-25. Ask in Bahasa Indonesia: resume or new task? If resuming:
+> Updated 2026-12-30. Ask in Bahasa Indonesia: resume or new task? If resuming:
 >
-> **Done:** Phase 0 except T0.9 (cloud project, deferred to first deploy), Phase 1, T2.1 to T2.3. T3.1 (2026-12-26): `npm test` = 39 passed, Playwright 6 passed, lint, `tsc` and `npm run build` pass; `npm run test:int` = 66 passed (before the logout change).
+> **Done and pushed:** Phase 0 except T0.9 (cloud project, deferred to first deploy), Phase 1, T2.1 to T2.3, T3.1. Coded and pushed but not ticked: T3.2 password reset, T3.3 guard (`src/proxy.ts`), T4.1 accounts (`src/server/accounts.ts`, `src/app/(app)/accounts/`). Last checks (2026-12-27): lint, `tsc`, unit 41 and Playwright 11 pass; integration 75 and `npm run build` passed before the last review fixes (password maximum 72, login link on `/auth/invalid-link`) and were not rerun after them.
 >
-> **Next action (2026-12-27):** T3.1 and the audit/review fixes are committed and pushed. Guard uses `getUser()` (logout applies to all devices at once, `design.md`). Checks: lint, `tsc`, build pass; unit 40, integration 66, Playwright 9. **Open learning:** explain `src/proxy.ts` (tick T3.3 only after the user can) and why the confirm page has a button. Then T3.2; add `/forgot-password` to the proxy public paths. Supabase is stopped.
+> **Next action:** T4.2 onboarding (R-ONB-1, R-ONB-2). Start at `createAccount` in `src/server/accounts.ts` and `saveAccount` in `src/app/(app)/accounts/actions.ts`: today the first account may start on any date. Steps: (1) require a start month for the first account, reject a future month, and set the opening date to the 1st; (2) show a prompt to create the first account on every signed-in page while the user has none; (3) reuse the create action. Verify: an integration test rejects a future start month; Playwright shows the prompt to a new user. `e2e/accounts.e2e.ts` creates a first account with today's date, so it must change too.
 >
+> **Close before ticking:** T3.2 (why the reset message is the same for every email), T3.3 (what happens on another device after logout), T4.1 (how it can fail; computed balances are understood).
+>
+> **For T5.1:** lock the account rows and check opening dates and archived accounts (R-ACC-5, R-ACC-7).
+>
+> **Not done:** full `better-interface` review of `/accounts`. Small known limit: the password maximum counts characters, while Supabase probably counts bytes (not tested), so a long password with emoji could still fail after the reset link is used.
 >
 > **Found 2026-12-26:** sign-up returned `user_already_exists` for a confirmed email until `auth.sms.enable_confirmations` was set to true (R-AUTH-10). The cloud project needs the same setting (T0.9).
 >
